@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Daftar Semua Pengaduan Warga</h1>
+
+<ul>
+    {% for aduan in pengaduan_list %}
+        <li>
+            <strong>{{ aduan.judul }}</strong> oleh <em>{{ aduan.pelapor.nama_lengkap }}</em><br>
+            Status: {{ aduan.get_status_display }}<br>
+            <small>{{ aduan.tanggal_lapor|date:"d M Y H:i" }}</small>
+            <p>{{ aduan.deskripsi }}</p>
+        </li>
+    {% empty %}
+        <li>Belum ada pengaduan yang tercatat.</li>
+    {% endfor %}
+</ul>
+</body>
+</html>
